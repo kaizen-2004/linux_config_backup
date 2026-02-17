@@ -1,0 +1,9 @@
+[character]
+success_symbol = "[➜](green)"
+error_symbol = "[✗](red)"
+format = "[$symbol]($style)"
+
+[directory]
+style = "blue"
+format = "[$path]($style)"
+

@@ -1,0 +1,9 @@
+
+mode=drun
+term=foot
+prompt=Run:
+insensitive=true
+allow-markup=false
+show-icons=true
+location=center
+

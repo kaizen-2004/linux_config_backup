@@ -1,0 +1,150 @@
+{
+    "custom/arch": {
+        "format": "󰊠",
+        "tooltip": true,
+        "tooltip-format": "Arch Linux"
+    },
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}"
+    },
+
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 72,
+        "rewrite": {
+            "(.*) - Mozilla Firefox": "Firefox: $1",
+            "(.*) - Discord": "Discord: $1",
+            "(.*) - Spotify": "Spotify: $1"
+        }
+    },
+
+    "custom/clipboard": {
+        "exec": "/home/steve/.config/waybar/scripts/clipboard.sh status",
+        "return-type": "json",
+        "interval": 15,
+        "on-click": "/home/steve/.config/waybar/scripts/clipboard.sh pick"
+    },
+
+    "custom/pomodoro": {
+        "exec": "/home/steve/.config/waybar/scripts/pomodoro.sh status",
+        "return-type": "json",
+        "interval": 1,
+        "on-click": "/home/steve/.config/waybar/scripts/pomodoro.sh toggle",
+        "on-click-middle": "/home/steve/.config/waybar/scripts/pomodoro.sh next",
+        "on-click-right": "/home/steve/.config/waybar/scripts/pomodoro.sh reset"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        },
+        "tooltip": true
+    },
+
+    "cpu": {
+        "format": "CPU {usage}%",
+        "interval": 5,
+        "on-click": "foot -e btop"
+    },
+
+    "memory": {
+        "format": "RAM {percentage}%",
+        "interval": 5,
+        "on-click": "foot -e btop"
+    },
+
+    "temperature": {
+        "critical-threshold": 80,
+        "format": "TMP {temperatureC}°C",
+        "format-critical": "TMP {temperatureC}°C",
+        "interval": 5
+    },
+
+    "custom/blue-light": {
+        "format": "{}",
+        "format-icons": {
+            "on": "󰌶",
+            "off": "󰛳"
+        },
+        "exec": "if pgrep -x gammastep >/dev/null; then echo '{\"text\": \"󰌶\", \"tooltip\": \"Blue Light Filter: ON\", \"class\": \"on\"}'; else echo '{\"text\": \"󰛳\", \"tooltip\": \"Blue Light Filter: OFF\", \"class\": \"off\"}'; fi",
+        "exec-on-event": true,
+        "return-type": "json",
+        "on-click": "bash -c 'if pgrep -x gammastep >/dev/null; then pkill -x gammastep; else gammastep -O 3000 & fi'",
+        "on-click-right": "bash -c 'pkill -x gammastep; gammastep -O 1000 &'",
+        "interval": 5
+    },
+
+    "backlight": {
+        "format": " {percent}%",
+        "on-scroll-up": "brightnessctl set +5%",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "󰂲",
+        "format-connected": " {device_alias}",
+        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-bluetooth": "{icon} {volume}%  {format_source}",
+        "format-bluetooth-muted": " {icon} {format_source}",
+        "format-muted": " {format_source}",
+        "format-source": " {volume}%",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+
+    "network": {
+        "format-wifi": "NET {signalStrength}%",
+        "format-ethernet": "NET wired",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "format-linked": "{ifname} (No IP)",
+        "format-disconnected": "NET down",
+        "on-click": "foot nmtui"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 25,
+            "critical": 12
+        },
+        "format": "BAT {icon} {capacity}%",
+        "format-full": "BAT {icon} {capacity}%",
+        "format-charging": "BAT ⚡ {capacity}%",
+        "format-plugged": "BAT  {capacity}%",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+    "clock": {
+        "format": "{:%a %I:%M %p}",
+        "tooltip-format": "{:%A, %B %d, %Y\n%I:%M:%S %p}",
+        "format-alt": "{:%Y-%m-%d %H:%M}"
+    },
+
+    "tray": {
+        "spacing": 8
+    }
+}

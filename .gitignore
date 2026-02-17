@@ -1,0 +1,77 @@
+# Dotfiles backup for ~/.config
+# Strategy: ignore everything, then explicitly allow only curated config files.
+
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+
+# Hyprland + bar + launcher
+!/hypr/
+!/hypr/**
+!/waybar/
+!/waybar/**
+!/wofi/
+!/wofi/**
+
+# Terminal + prompt
+!/foot/
+!/foot/foot.ini
+!/starship.toml
+
+# GTK theming
+!/gtk-3.0/
+!/gtk-3.0/**
+!/gtk-4.0/
+!/gtk-4.0/**
+!/gtkrc
+!/gtkrc-2.0
+
+# Session env and settings
+!/environment.d/
+/environment.d/**
+!/environment.d/hyprland.conf
+!/environment.d/wayland.conf
+!/xsettingsd/
+/xsettingsd/**
+!/xsettingsd/xsettingsd.conf
+
+# Optional utilities
+!/redshift/
+/redshift/**
+!/redshift/redshift.conf
+!/btop/
+/btop/**
+!/btop/btop.conf
+!/btop/themes/
+!/btop/themes/**
+
+# Optional: keep only Obsidian app settings, not workspace/cache/state
+!/obsidian/
+/obsidian/**
+!/obsidian/obsidian.json
+
+# Re-ignore volatile files/folders even inside allowed trees
+**/*.log
+**/*.log.*
+**/*.tmp
+**/*.swp
+**/*~
+**/.DS_Store
+**/Cache/
+**/cache/
+**/GPUCache/
+**/DawnCache/
+**/Code\ Cache/
+**/IndexedDB/
+**/Local\ Storage/
+**/Session\ Storage/
+**/shared_proto_db/
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite*
+**/*.ldb
+**/*.journal
+**/*-journal

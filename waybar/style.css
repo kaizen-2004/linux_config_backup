@@ -1,0 +1,146 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", "Fira Sans Semibold", sans-serif;
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+}
+
+window#waybar {
+    background: rgba(26, 30, 36, 0.93);
+    color: #c7cdd6;
+    border-bottom: 1px solid rgba(128, 136, 148, 0.28);
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    margin: 3px 8px;
+}
+
+#workspaces button {
+    color: #a9b0bb;
+    background: transparent;
+    border-radius: 7px;
+    padding: 1px 7px;
+    margin: 0 2px;
+}
+
+#workspaces button.active {
+    color: #d9dee6;
+    background: rgba(130, 140, 155, 0.30);
+}
+
+#workspaces button:hover {
+    color: #d9dee6;
+    background: rgba(130, 140, 155, 0.20);
+}
+
+#window {
+    color: #bcc4cf;
+    background: rgba(87, 95, 108, 0.20);
+    border-radius: 8px;
+    padding: 1px 10px;
+}
+
+#custom-arch,
+#custom-clipboard,
+#idle_inhibitor,
+#custom-pomodoro,
+#cpu,
+#memory,
+#temperature,
+#bluetooth,
+#pulseaudio,
+#custom-blue-light,
+#backlight,
+#network,
+#battery,
+#clock,
+#tray {
+    color: #bcc4cf;
+    background: rgba(87, 95, 108, 0.16);
+    border-radius: 8px;
+    padding: 1px 8px;
+    margin: 0 2px;
+}
+
+#custom-arch {
+    padding: 1px 9px;
+}
+
+#custom-arch:hover,
+#custom-clipboard:hover,
+#idle_inhibitor:hover,
+#custom-pomodoro:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#custom-blue-light:hover,
+#backlight:hover,
+#network:hover,
+#battery:hover,
+#clock:hover {
+    color: #dde2ea;
+    background: rgba(130, 140, 155, 0.24);
+}
+
+#custom-clipboard.ready {
+    color: #c3cad4;
+}
+
+#custom-clipboard.missing {
+    color: #c9a98f;
+}
+
+#custom-pomodoro.focus {
+    color: #c4d0bb;
+}
+
+#custom-pomodoro.break {
+    color: #b9c8d8;
+}
+
+#custom-pomodoro.paused {
+    color: #cfc49c;
+}
+
+#custom-pomodoro.off {
+    color: #9ea7b4;
+}
+
+#idle_inhibitor.activated {
+    color: #d2d8e0;
+    background: rgba(130, 140, 155, 0.30);
+}
+
+#custom-blue-light.on {
+    color: #d6c49f;
+}
+
+#custom-blue-light.off {
+    color: #aeb6c2;
+}
+
+#pulseaudio.muted,
+#network.disconnected,
+#battery.critical,
+#temperature.critical {
+    color: #c79696;
+}
+
+#battery.warning {
+    color: #ccb788;
+}
+
+#battery.charging {
+    color: #b6c8ac;
+}
+
+tooltip {
+    background: rgba(33, 37, 44, 0.96);
+    color: #d4d9e1;
+    border: 1px solid rgba(130, 140, 155, 0.30);
+    border-radius: 8px;
+}
